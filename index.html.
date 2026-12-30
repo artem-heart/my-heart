@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle, #421020, #100008);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.container {
+  text-align: center;
+}
+
+.heart {
+  font-size: 125px;
+  animation: beat 1s infinite;
+  filter: drop-shadow(0 0 25px #ff174f);
+  cursor: pointer;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+h1 {
+  font-size: 30px;
+  text-shadow: 0 0 15px #ff174f;
+}
+
+p {
+  color: #ffc0d0;
+  font-size: 16px;
+}
+
+.particle {
+  position: absolute;
+  bottom: -30px;
+  animation: fly 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fly {
+  to {
+    transform: translateY(-110vh) translateX(50px) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="heart" id="heart">❤️</div>
+  <h1>Для тебя ❤️</h1>
+  <p>Ты особенный человек!</p>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "particle";
+  heart.textContent = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 350);
+
+document.getElementById("heart").onclick = () => {
+  for (let i = 0; i < 15; i++) {
+    setTimeout(createHeart, i * 80);
+  }
+};
+</script>
+</body>
+</html>
